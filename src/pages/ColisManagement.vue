@@ -43,9 +43,9 @@
     </div>
 
     <!-- Table -->
-    <div class="bg-white rounded-lg border border-neutral-dark/20 shadow-sm overflow-auto h-[60vh]">
+    <div class="bg-white rounded-lg border border-neutral-dark/20 shadow-sm overflow-auto max-w-[80vw] h-[62vh]">
       <div class="">
-        <div class="">
+        <table class="w-full">
           <thead class="bg-neutral-light">
             <tr>
               <th class="px-6 py-3 text-left text-xs font-medium text-neutral-dark/50 uppercase tracking-wider">Numéro
@@ -91,7 +91,7 @@
               </td>
             </tr>
           </tbody>
-        </div>
+        </table>
       </div>
     </div>
 
@@ -106,8 +106,10 @@ import StatusBadge from '../components/StatusBadge.vue'
 import { Plus, Filter } from 'lucide-vue-next'
 import CreateParcelModal from '../components/CreateParcelModal.vue'
 import type { Parcel, ParcelStatus } from '../data/dataType'
-import { dataParcel } from '../data/data'
+import {useParce} from '../Store/store'
 
+const parceStore = useParce()
+const dataParcel = parceStore.parcel
 // Router
 const router = useRouter()
 
@@ -115,7 +117,7 @@ const router = useRouter()
 const isModalOpen = ref(false)
 const statusFilter = ref<ParcelStatus | 'ALL'>('ALL')
 const countryFilter = ref<string>('ALL')
-const parcels = ref<Parcel[]>(dataParcel)
+const parcels = ref<Parcel[]>(dataParcel);
 
 // Computed filtered parcels
 const filteredParcels = computed(() =>
@@ -127,6 +129,8 @@ const filteredParcels = computed(() =>
 
 // Methods
 const handleCreateParcel = (data: Parcel) => {
+
+  console.log(data.packageDetails.weight)
   const newParcel: Parcel = {
     id: String(parcels.value.length + 1),
     trackingNumber: `TRK${Math.floor(Math.random() * 900000) + 100000}`,
@@ -142,10 +146,10 @@ const handleCreateParcel = (data: Parcel) => {
       weight : data.packageDetails.weight
     }
   }
-  parcels.value.unshift(newParcel)
+  parceStore.addParcel(newParcel);
 }
 
 const goToParcel = (id: string) => {
-  router.push(`/admin/colis/${id}`)
+  router.push(`/colismanagement/${id}`)
 }
 </script>

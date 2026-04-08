@@ -1,4 +1,4 @@
-import type { Agent, Client, Parcel } from "./dataType";
+import type { User, Customer, Parcel } from "./dataType";
 
 export const emptyParcel: Parcel = {
   id: '',
@@ -37,14 +37,14 @@ export const emptyParcel: Parcel = {
 
   createdAt: '',
 };
-export const emptyAgent: Agent = {
+export const emptyAgent: User = {
   _id: '',
   name: '',
   phone: '',
   country: '',
   role: 'AGENT',
 };
-export const emptyClient: Client = {
+export const emptyClient: Customer = {
   name: '',
   address: '',
   country: '',

@@ -1,10 +1,10 @@
 <template>
 
-  <div class="w-screen h-screen overflow-hidden bg-linear-to-br from-blue-50 to-blue-100">
+  <div class="w-screen h-screen bg-linear-to-br from-blue-50 to-blue-100">
     <Login @login="onLogin" v-if="login"/>
     <div v-else class="flex">
       <Sidebar />
-      <div class="flex-1">
+      <div class="flex-1 h-screen p-4 overflow-auto">
         <router-view />
       </div>
     </div>

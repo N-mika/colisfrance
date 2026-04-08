@@ -5,5 +5,8 @@ import { ref } from "vue";
 
 export const useParce = defineStore("Parcel", () => {
   const parcel = ref<Parcel[]>(dataParcel);
-  return { parcel };
+  const addParcel = (newParecel : Parcel)=>{
+    parcel.value.unshift(newParecel);
+  }
+  return { parcel , addParcel };
 });

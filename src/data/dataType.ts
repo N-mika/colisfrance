@@ -38,14 +38,15 @@ export type Parcel = {
   createdAt: string;
 };
 
-export type Agent = {
+export type User = {
   _id: string;
   name: string;
   phone: string;
   country: string;
   role: "AGENT";
 };
-export type Client = {
+export type Customer = {
+  _id : string;
   name: string;
   address: string;
   country: string;

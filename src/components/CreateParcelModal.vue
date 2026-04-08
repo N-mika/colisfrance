@@ -11,7 +11,7 @@
       </div>
 
       <!-- Form -->
-      <form @submit.prevent="handleSubmit" class="p-6 space-y-6">
+      <form @submit.prevent="handleSubmit" class="p-6 space-y-6 text-black">
 
         <!-- Sender info -->
         <div>
@@ -75,23 +75,26 @@
         <div>
           <h3 class="text-lg font-medium text-gray-900 mb-4">Détails du colis</h3>
           <div class="grid grid-cols-2 gap-4">
-            <div>
+            <!-- <div>
               <label class="block text-sm font-medium text-gray-700 mb-2">Poids (kg)</label>
               <input type="number" step="0.1" v-model="formData.packageDetails.weight"
-                class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent"
+                class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:border-transparent"
                 required />
+            </div> -->
+            <div>
+              <InputField label="Poid" :requierd="true" type="number" step="0.1" v-model:value="formData.packageDetails.weight"></InputField>
             </div>
             <div>
               <label class="block text-sm font-medium text-gray-700 mb-2">Prix (€)</label>
               <input type="number" step="0.01" v-model="formData.packageDetails.price"
-                class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent"
+                class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:border-transparent"
                 required />
             </div>
           </div>
           <div class="mt-4">
             <label class="block text-sm font-medium text-gray-700 mb-2">Description</label>
             <textarea v-model="formData.packageDetails.type" rows="3"
-              class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent"
+              class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:border-transparent"
               placeholder="Décrire le contenu du colis..."></textarea>
           </div>
         </div>
@@ -115,6 +118,7 @@ import { reactive, watch } from 'vue'
 import { X } from 'lucide-vue-next'
 import type { Parcel, } from '../data/dataType'
 import { emptyParcel } from '../data/dataVoid'
+import InputField from './ui/InputField.vue'
 
 interface Props {
   isOpen: boolean

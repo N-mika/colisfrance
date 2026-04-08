@@ -59,7 +59,7 @@
 <script setup lang="ts">
 import { reactive } from 'vue';
 import { X } from 'lucide-vue-next';
-import type { Client } from '../data/dataType';
+import type { Customer } from '../data/dataType';
 
 
 
@@ -69,10 +69,10 @@ const props = defineProps<{
 
 const emit = defineEmits<{
   (e: 'close'): void,
-  (e: 'submit', data: Client): void
+  (e: 'submit', data: Customer): void
 }>();
 
-const formData = reactive<Client>({
+const formData = reactive<Customer>({
   name: '',
   address: '',
   country: '',
